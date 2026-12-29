@@ -1,0 +1,9 @@
+{"seed":8,"events":[
+  {"frame":1,"kind":"rain","peak_db":-33,"pan":-0.16},
+  {"frame":1,"kind":"roll","seconds":1.1,"peak_db":-16,"pan":-0.32},
+  {"frame":20,"kind":"roll","seconds":1.3,"peak_db":-16,"pan":0.5},
+  {"frame":9,"kind":"tap","seconds":0.12,"peak_db":-20,"pan":-0.12},
+  {"frame":13,"kind":"tap","seconds":0.10,"peak_db":-21,"pan":-0.08},
+  {"frame":31,"kind":"tap","seconds":0.12,"peak_db":-21,"pan":0.26},
+  {"frame":35,"kind":"tap","seconds":0.10,"peak_db":-22,"pan":0.3}
+]}

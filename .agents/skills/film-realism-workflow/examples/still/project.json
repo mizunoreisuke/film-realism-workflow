@@ -1,0 +1,5 @@
+{
+  "schema":1, "title":"窗下", "story":"清晨，窗扇慢慢打开，第一道阳光照亮桌上的青瓷和一粒红果。",
+  "target":"source", "audio":"optional", "size":"640x360", "fps":"12", "first":1, "frames":12, "modules":["period"],
+  "shots":[{"id":"A","in":1,"out":13,"action":"窗框的影子在桌面上滑过，露出果实。","camera":"轻微横移，焦点从青瓷靠向红果。","end":"红果和器身都可辨。","test":"接地阴影收紧，杯口能看出厚度，釉上光源连续。"}]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Film Realism · 写实短片"
+  short_description: "从一段故事制作写实三维短片，生成镜头、建模、渲染并逐镜复核"
+  default_prompt: "用 $film-realism-workflow 拍一段写实短片。雨停后，山顶的风速计转了半圈，山下第一盏灯亮了。"

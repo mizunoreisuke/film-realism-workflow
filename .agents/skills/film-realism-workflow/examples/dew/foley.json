@@ -1,0 +1,6 @@
+{"seed":18,"events":[
+  {"frame":1,"kind":"air","peak_db":-32,"pan":-0.12},
+  {"frame":33,"kind":"cloth","seconds":0.24,"peak_db":-27,"pan":-0.22},
+  {"frame":37,"kind":"drop","seconds":0.27,"peak_db":-11,"pan":0.12},
+  {"frame":37,"kind":"splash","seconds":0.35,"peak_db":-24,"pan":0.18}
+]}

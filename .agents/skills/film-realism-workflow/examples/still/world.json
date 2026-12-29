@@ -1,0 +1,35 @@
+{
+  "light":{"preset":"window","center":[0,0,0.14],"radius":0.61,"strength":0.64,"yaw":-20},
+  "sun":{"direction":[-1,-0.18,0.68],"strength":6.4,"angle":2.8,"color":"ffd49b"},
+  "materials":{
+    "jade":{"stock":"porcelain","color":"789f92","rough":0.29,"tint":0.081,"mm":46,"footprint":0.00016},
+    "cream":{"stock":"porcelain","color":"fff2da","rough":0.3},
+    "foot":{"stock":"limestone","color":"a88764","mm":28},
+    "wood":{"stock":"walnut","color":"886146","mm":240,"grain":0.7},
+    "room":{"stock":"plaster","color":"675949","mm":860},
+    "bark":{"stock":"bark","mm":34,"color":"4b3021"},
+    "cherry":{"stock":"wax","color":"ae2417","rough":0.31,"wet":0.4,"mm":12},
+    "leaves":{"stock":"leaf","color":"677639","mm":14}
+  },
+  "objects":[
+    {"id":"table","kind":"box","mat":"wood","params":{"at":[0,0,-0.026],"size":[2,1.5,0.052],"edge":0.007}},
+    {"id":"wall","kind":"box","mat":"room","params":{"at":[0,0.64,0.4],"size":[2,0.05,1.3]}},
+    {"id":"sash","kind":"group","params":{"at":[-0.43,-0.08,0.43]},"keys":[{"frame":1,"at":[-0.43,-0.08,0.43]},{"frame":12,"at":[-0.43,0.19,0.43]}]},
+    {"id":"shutter","kind":"box","parent":"sash","mat":"wood","params":{"at":[0,0.19,0],"size":[0.021,0.52,0.86]}},
+    {"id":"bar","kind":"box","parent":"sash","mat":"wood","params":{"at":[0,-0.155,0],"size":[0.021,0.025,0.86]}},
+    {"id":"vase","kind":"group","params":{"at":[-0.065,0.047,0]},"identity":{"traits":{"glaze":"celadon","height_mm":194}}},
+    {"id":"footring","kind":"disc","parent":"vase","mat":"foot","params":{"at":[0,0,0.003],"height":0.006,"radius":0.042,"edge":0.0011}},
+    {"id":"bottle","kind":"lathe","parent":"vase","mat":"jade","params":{"at":[0,0,0],"pixels":620,
+      "profile":[[0,0.005],[0.041,0.005],[0.046,0.006],[0.051,0.009],[0.056,0.014],[0.061,0.023],[0.066,0.038],[0.070,0.057],[0.071,0.070],[0.0706,0.078],[0.069,0.088],[0.066,0.098],[0.061,0.108],[0.054,0.117],[0.045,0.124],[0.033,0.131],[0.026,0.136],[0.022,0.142],[0.0205,0.15],[0.0202,0.157],[0.0205,0.180],[0.021,0.186],[0.0226,0.19],[0.0228,0.192],[0.0221,0.1935],[0.0206,0.194],[0.0195,0.1936],[0.0184,0.192],[0.0175,0.185],[0.017,0.151],[0.019,0.141],[0.03,0.128],[0.049,0.116],[0.063,0.092],[0.064,0.062],[0.055,0.023],[0.038,0.012],[0,0.012]]}},
+    {"id":"twig","kind":"tube","mat":"bark","parent":"vase","params":{"points":[[-0.012,0,0.12],[0,0,0.187],[0.019,0,0.223],[0.047,-0.004,0.256],[0.085,0,0.273],[0.14,0.004,0.311]],"radius":[0.0029,0.0026,0.0021,0.00165,0.0011,0.00045]}},
+    {"id":"branch","kind":"tube","parent":"vase","mat":"bark","params":{"points":[[0.047,-0.004,0.256],[0.044,-0.001,0.281],[0.033,0,0.313]],"radius":[0.0014,0.001,0.00036]}},
+    {"id":"leaf-near","kind":"leaf","parent":"vase","mat":"leaves","params":{"at":[0.019,0,0.223],"length":0.09,"width":0.033},"rotation":[-0.82,0.07,-0.18]},
+    {"id":"leaf-left","kind":"leaf","parent":"vase","mat":"leaves","params":{"at":[0.044,-0.001,0.281],"length":0.082,"width":0.027},"rotation":[0.94,-0.31,3.25]},
+    {"id":"leaf-back","kind":"leaf","parent":"vase","mat":"leaves","params":{"at":[0.085,0,0.273],"length":0.071,"width":0.024},"rotation":[-1.07,0.15,0.34]},
+    {"id":"cup","kind":"lathe","mat":"cream","params":{"at":[0.11,0.021,0],"pixels":390,"profile":[[0,0.004],[0.025,0.004],[0.026,0.001],[0.027,0],[0.03,0],[0.031,0.001],[0.031,0.006],[0.034,0.009],[0.04,0.017],[0.045,0.031],[0.051,0.061],[0.052,0.064],[0.0515,0.065],[0.0505,0.0655],[0.0495,0.065],[0.049,0.064],[0.043,0.036],[0.038,0.02],[0.03,0.012],[0.02,0.01],[0,0.01]]}},
+    {"id":"fruit","kind":"ellipsoid","mat":"cherry","params":{"at":[0.032,-0.075,0.015],"radii":[0.017,0.0165,0.015]},"identity":{"traits":{"skin":"crimson"}}},
+    {"id":"stem","kind":"tube","mat":"bark","parent":"fruit","params":{"points":[[0,0,0.014],[-0.004,0,0.024],[-0.016,0.002,0.036],[-0.022,0.003,0.046]],"radius":[0.0012,0.00075,0.00066,0.00085]}}
+  ],
+  "cameras":[{"sid":"A","eye":[0.18,-1.04,0.332],"look":[0,0,0.154],"preset":"table","lens":54,"stop":5.6,
+    "end_eye":[0.107,-1.01,0.286],"end_look":[0.014,-0.014,0.153],"focus":1.126,"end_focus":0.98}]
+}

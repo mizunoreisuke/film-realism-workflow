@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>影视写实制作工作流 · 生成 AI 制作单</title>
+<style>
+*{box-sizing:border-box}body{--ink:#1a2a2b;--green:#0b5850;--warm:#fcb966;--mist:#e7efec;margin:0;background:#f4f4ef;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{width:min(1176px,92%);margin:auto}header{background:#102f30;color:#f7f5ed}header>div{padding:21px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header b{font-size:16px;letter-spacing:.04em}header b:before{display:inline-block;content:"";width:13px;height:13px;background:var(--warm);border-radius:50%;margin-right:10px}
+small,.mark{font:12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.05em}header small{color:#c2dbd4}h1{font-size:clamp(28px,4vw,41px);line-height:1.24;margin:8px 0}h2{margin:0 0 14px;font-size:18px}h3{font-size:13px;margin:0 0 8px;color:#abcfca}p{margin:0}main>section{padding:34px 0 21px}main>section p,footer,.note{color:#516564}.mark{color:#076456;font-weight:bold}.columns{display:grid;grid-template-columns:1.33fr 1fr;gap:26px;align-items:start}.box{padding:24px;border-radius:18px;background:white;border:1px solid #dfe5df;min-width:0}.box+.box{margin-top:15px}label{display:block;font-weight:600;font-size:14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}textarea,input,select,button{font:inherit;color:inherit}textarea,input,select{width:100%;margin-top:6px;font-weight:400;padding:10px;border-radius:8px;border:1px solid #b9cac5;background:#fcfdfa;min-width:0}textarea{resize:vertical;display:block;line-height:1.6}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.chips input:focus-visible+span{outline:3px solid #eea64c;outline-offset:2px}.span{grid-column:1/-1}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{cursor:pointer;position:relative}.chips input{width:1px;height:1px;position:absolute;opacity:0}.chips span{display:block;border:1px solid #c8d8d2;padding:7px 12px;border-radius:24px;font-size:13px;font-weight:500}.chips :checked+span{color:white;background:var(--green);border-color:var(--green)}.chips :checked+span:before{content:'✓ ';font-weight:700}.note{font-size:13px;margin-top:12px}.preview{background:#112f30;color:#f9f8ef;position:sticky;top:16px;border:0}.preview h2{margin-bottom:4px;font-size:23px}.preview p{font-size:14px;color:#c7dbd7}.preview textarea{height:clamp(205px,36vh,410px);background:#193e3f;color:#e7f3ed;font-size:13px;margin:15px 0 8px;padding:14px;line-height:1.8;border-color:#47645f}.buttons{display:flex;flex-wrap:wrap;gap:10px}button{flex:auto;padding:11px 12px;border-radius:9px;border:1px solid #76938c;cursor:pointer;font-weight:600;background:transparent}button:first-child{background:var(--warm);color:#102f30;border-color:transparent}button:hover{filter:brightness(1.1);text-decoration:underline}button:disabled{opacity:.5;cursor:default}.preview #status{min-height:24px;color:#ffcd87;margin-top:10px;font-size:13px}.preview label{margin-top:14px;display:block}#cnt{margin-bottom:16px;font:12px/1.5 monospace;color:#c1d6d1}footer{font-size:13px;padding:24px 0 40px}summary{cursor:pointer;color:var(--green);font-weight:600}details[open] summary{margin-bottom:14px}
+@media(max-width:820px){.columns{grid-template-columns:1fr;gap:16px}.preview{position:static}.box{padding:18px}main>section{padding-top:20px}.fields{gap:12px}}@media(max-width:480px){.fields{grid-template-columns:1fr}.preview textarea{height:225px}}
+</style>
+</head>
+<body>
+<header><div><b>影视写实制作工作流</b><small>V2.0.0　 /　离线制作单</small></div></header>
+<main>
+<section><div class="mark">FILM PRODUCTION BRIEF</div><h1>这次想拍什么？</h1><p>写下故事，选好交付范围。生成的制作单会把本次要求、工作流程和题材检查项整理在一起。</p></section>
+<div class="columns">
+<div id="fields">
+<div class="box"><h2>01　项目与交付</h2>
+<div class="fields">
+<label class="span">一句话故事（必填）<textarea id="story" rows="3" maxlength="4000" placeholder="雨夜，末班车驶出站台，露出一把还在滴水的伞。"></textarea></label>
+<label>片名 / 集数<input id="name" maxlength="100" placeholder="可选"></label>
+<label>交付到哪一步<select id="stage"><option>成片与可编辑工程</option><option>完整成片</option><option>仅样片，等我确认再继续</option><option>仅文字方案、分镜和逐镜提示词</option></select></label>
+<label>成片时长<input id="duration" type="text" maxlength="50" placeholder="例 15 秒 / 沿用原片"></label>
+<label>输出画幅<select id="size"><option>横屏 3840×2160</option><option>竖屏 2160×3840</option><option>横屏 1920×1080</option><option>竖屏 1080×1920</option><option>沿用原工程 / 按补充要求</option></select></label>
+<label>帧率<select id="fps"><option>60 fps</option><option>24 fps</option><option>25 fps</option><option>30 fps</option><option>沿用原工程 / 按补充要求</option></select></label>
+<label>制作方式<select id="route"><option>由 AI 根据现有条件选择</option><option>三维制作 / Blender</option><option>生成式视频</option><option>实拍 / 合成 / 剪辑</option><option>混合制作</option></select></label>
+</div></div>
+<div class="box"><h2>02　选取题材（可多选）</h2><div class="chips" id="mods"></div><p class="note">建议按最难的镜头选一到三项。留空使用通用流程。</p></div>
+<div class="box"><details><summary>03　续集、参考、声音和其他约束（可选）</summary><div class="fields">
+<label class="span">参考片与反例<textarea id="ref" rows="3" maxlength="3000" placeholder="目标片、关键时间点、喜欢的原因、要避免的问题。"></textarea></label>
+<label class="span">系列设定与上集末帧<textarea id="previous" rows="3" maxlength="5000" placeholder="角色、机位、光线、道具状态、下一镜起点。"></textarea></label>
+<label class="span">声音、期限、交付或特殊要求<textarea id="extra" rows="3" maxlength="3000" placeholder="例如只要环境声，固定监控机位，不增加字幕。"></textarea></label>
+</div></details></div>
+</div>
+<aside class="box preview"><h3>READY FOR AI</h3><h2>本次制作单</h2><p>把下方全文交给 AI，再附上本次参考片或工程。无需再发仓库链接。</p>
+<label for="result" class="mark" style="color:#ffd18a" id="format"></label>
+<textarea readonly id="result" spellcheck="false" aria-label="完整制作单"></textarea>
+<div id="cnt"></div><div class="buttons"><button type="button" id="copy">复制全文</button><button type="button" id="save">保存为 Markdown</button></div><p role="status" aria-live="polite" id="status"></p>
+</aside></div>
+<footer>此页面在本机运行，不联网、不上传、不自动保存。关页前请复制或保存。带有未公开项目内容的制作单请私下传递。</footer>
+<noscript>请启用浏览器 JavaScript，或将同目录的 AI_START.md 和故事发给 AI。</noscript>
+</main>
+<script>
+"use strict";
+const pack=__WORKFLOW_DATA__;
+const by=id=>document.getElementById(id);
+const value=id=>by(id).value.trim();
+const buttons=[by("copy"),by("save")];
+for(const [key,[title]] of Object.entries(pack.modules)){
+ const label=document.createElement("label"), item=document.createElement("input"), tag=document.createElement("span");
+ item.type="checkbox";item.value=key;tag.textContent=title;label.append(item,tag);by("mods").append(label);
+}
+function build(){
+ const selected=Array.from(by("mods").querySelectorAll("input:checked"),x=>pack.modules[x.value]);
+ const specs=[value("size"),value("fps"),value("duration")].filter(Boolean).join(" · ");
+ const lines=["# 本次委托（以这部分为准）","","请按照下附工作流开展本次制作，按当前交付范围执行。",""];
+ for(const [key,title] of [["name","项目"],["story","故事"],["stage","交付范围"],["route","制作方式"]]){
+ if(value(key))lines.push("- "+title+"　"+value(key));}
+ lines.push("- 目标规格　"+specs,"- 检查重点　"+(selected.map(item=>item[0]).join("、")||"通用写实流程"));
+ for(const [key,title] of [["ref","参考与避坑"],["previous","连续性"],["extra","补充要求"]]){
+ if(value(key))lines.push("","## "+title,"",value(key));}
+ lines.push("","---","",pack.start);
+ if(selected.length)lines.push("","---","","# 本次题材补充","",...selected.map(item=>item[1].replace(/^# /,"## ")+"\n"));
+ const text=lines.join("\n")+"\n";
+ by("result").value=text;
+ by("format").textContent=specs;
+ by("cnt").textContent=selected.length+" 项题材　·　全文 "+[...text].length+" 字符";
+ const valid=!!value("story");buttons.forEach(b=>b.disabled=!valid);
+ by("status").textContent=valid?"已整理好，可以复制或保存。":"请先填写一句话故事。";
+}
+by("fields").addEventListener("input",build);by("fields").addEventListener("change",build);
+by("copy").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(by("result").value);by("status").textContent="已复制全文，可以粘贴到 AI 对话。";}
+ catch{by("result").focus();by("result").select();let done=false;try{done=document.execCommand("copy")}catch{}
+ by("status").textContent=done?"已复制全文。":"已全选，请按 Ctrl+C 或 ⌘C 复制，或直接保存。";}
+});
+by("save").addEventListener("click",()=>{
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([by("result").value],{type:"text/markdown;charset=utf-8"}));
+ a.href=url;a.download="film-brief-"+new Date().toISOString().replace(/[^0-9]/g,"").slice(0,14)+".md";
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ by("status").textContent="已请求保存，请在浏览器下载记录中查看。";
+});
+build();
+</script>
+</body></html>
