@@ -16,7 +16,7 @@ git ls-files .agents/skills/film-realism-workflow/SKILL.md .agents/skills/film-r
 确认上面三项都已跟踪。根据自己选定的许可单独添加授权文件。将以下占位 URL 换成自己的空仓库地址再执行。
 
 ~~~sh
-git commit -m "Release film-realism-workflow 2.0.0"
+git commit -m "Release film-realism-workflow 2.0.0-beta.1"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
 ~~~

@@ -3,7 +3,7 @@ name: film-realism-workflow
 description: 把用户随手写的一段故事拍成原创写实三维短片，完成分镜、参数化建模、材质、摄影灯光、动画、Cycles 渲染、跨镜连续性、验片和返修。适用于任意题材的电影感短片、V3 质感、故事转视频、已有 CG 项目的画质调整、连续剧集。Use for story to film, cinematic 3D video production and rendering. 单纯写小说、翻译和普通转码不触发。
 ---
 
-# 从一个故事拍出一段短片
+# 从一个故事拍出一段短片（测试版）
 
 将本文件所在目录称为 S。所有示意命令都需替换 S 和 P，使用实际绝对路径，给含空格的路径加引号。项目放在 S 之外的可写新目录 P。读 [原制作流程](docs/WORKFLOW.md)、[开工说明](AI_START.md)，按 [题材目录](modules/README.md) 选一张主卡及必要的补充卡。读 [执行接口](references/API.md) 和 [验片与返修](references/QC.md) 后开工。项目已有资产时先核对可用的源文件，保留原件。
 

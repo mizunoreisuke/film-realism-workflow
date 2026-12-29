@@ -12,7 +12,7 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-VERSION = "2.0.0"
+VERSION = "2.0.0-beta.1"
 # Linear RGB reflectance, metalness, roughness, coat, transmission, IOR.
 STOCK = {
     "ivory": ((.66,.54,.38),0,.37,.22,0,1.47),

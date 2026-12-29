@@ -1,4 +1,4 @@
-# v2.0.0 验证范围
+# v2.0.0-beta.1 验证范围
 
 原有测试和新工作流合计 30 项自动化测试。在 Blender 4.3.2 上另行验证建模、材质、带蒙皮 GLB、接触、连续性和编解码。使用 [声明式青瓷](../examples/still/world.json)、[露珠](../examples/dew/scene.py)、[电车](../examples/tram/scene.py)、[雪夜](../examples/snow/scene.py) 四种不同场景。短片与局部测试不代表所有题材的最终质量。项目调用方法见 [接口](../references/API.md)。
 

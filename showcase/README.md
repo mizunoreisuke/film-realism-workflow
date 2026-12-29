@@ -1,4 +1,4 @@
-[← Film Realism Workflow](../)　 /　 MIZUNO　 /　 SHOWCASE
+[← Film Realism Workflow Beta](../)　 /　 MIZUNO　 /　 SHOWCASE
 
 # MR-04　 /　 Afterglow
 

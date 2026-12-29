@@ -1,4 +1,4 @@
-[![Film Realism Workflow · 从一句故事，到一部写实三维短片。点击观看 MR-04 余晖](showcase/cover.jpg)](https://raw.githubusercontent.com/mizunoreisuke/film-realism-workflow/main/showcase/afterglow-720p.mp4)
+[![Film Realism Workflow Beta · 从一句故事，到一部写实三维短片。点击观看 MR-04 余晖](showcase/cover.jpg)](https://raw.githubusercontent.com/mizunoreisuke/film-realism-workflow/main/showcase/afterglow-720p.mp4)
 
 <div align="center">
 
@@ -6,9 +6,11 @@
 
 </div>
 
-# Film Realism Workflow
+# Film Realism Workflow · 测试版
 
-**Codex Skill　 /　 Blender Cycles　 /　 v2.0.0**
+**Codex Skill　 /　 Blender Cycles　 /　 v2.0.0-beta.1**
+
+> **Beta 试用建议**　先用雪夜示例验证渲染环境，再投入长片制作。遇到问题时，欢迎在 [Issues](https://github.com/mizunoreisuke/film-realism-workflow/issues) 提交复现步骤、软件版本和去除隐私信息的报错日志。
 
 写下一段故事，AI 代理会把它拆成镜头，在 Blender 里搭建场景、布光、制作动画，再检查渲染结果，按问题返修。新短片默认 **15 秒 · 4K · 60 fps**，也可以先做一段低采样预演。
 
