@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Film Realism · 本地片场（测试版）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#efefe9;background:#141516;font:15px/1.65 system-ui,sans-serif}main{width:min(1140px,92%);margin:auto;padding:24px 0 54px}header,footer,.row,.tools{display:flex;align-items:center;gap:14px;justify-content:space-between}header{border-bottom:1px solid #353739;padding:8px 0 22px}header b{letter-spacing:.17em;font:600 15px monospace}header i{font-style:normal;color:#ffc388;font-size:20px}span,small,p,label,summary{color:#bcbdbb;font-size:13px}h1{font-size:clamp(31px,4vw,53px);line-height:1.22;margin:38px 0 8px;letter-spacing:.02em;font-weight:580}h2{margin:5px 0 15px;font-weight:530;font-size:18px}p{margin:4px 0 22px}section{display:grid;grid-template-columns:44% minmax(0,1fr);gap:24px}article{min-width:0;background:#202224;padding:24px;border-radius:13px;border:1px solid #353639}textarea,select,button{font:inherit;color:inherit;border:1px solid #414347;border-radius:7px;background:#191a1b;padding:10px 12px}textarea{width:100%;resize:vertical;min-height:127px;font-size:17px;line-height:1.7;padding:14px;display:block}button{cursor:pointer;font-weight:550}button:disabled{opacity:.43;cursor:auto}#go{display:block;background:#f4b574;color:#291707;border:none;width:100%;margin-top:17px;padding:13px}button:hover:not(:disabled){filter:brightness(1.14)}select{margin-top:6px;font-size:14px;width:100%;height:44px}label{flex:1;min-width:0;display:block}.row{margin:13px 0;align-items:flex-end}.row label:first-child{flex:2}summary{cursor:pointer}.screen{background:#101112;display:grid;place-items:center;aspect-ratio:16/9;border:1px solid #3e4042;border-radius:7px;overflow:hidden;position:relative}.screen:before,.screen:after{position:absolute;content:"";height:68%;width:79%;pointer-events:none;border:1px solid #333536}.screen:after{height:84%;width:90%}video{position:absolute;width:100%;height:100%;z-index:1;background:black}#track{color:#f5bc85;font:16px monospace}#state{font-size:14px;color:#f5bc85}.tools{justify-content:start;margin:12px 0}#bar{height:5px;background:#444649;overflow:hidden;border-radius:5px}#fill{width:0;background:#f7b978;height:100%;transition:width .3s}#error,#note,#path{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-bottom:6px}#error{color:#ffa599}#note{color:#bcbdbb}footer{border-top:1px solid #393b3e;margin-top:28px;padding-top:12px;flex-wrap:wrap}#past{width:min(365px,100%)}details{margin:16px 0}#warn{color:#ffce92;background:#332b24;border-radius:6px;padding:8px}button:focus,textarea:focus,select:focus{outline:2px solid #d6a677}@media(max-width:820px){section{grid-template-columns:minmax(0,1fr)}article{padding:17px}header span{display:none}footer{gap:8px}h1{margin-top:22px}}
+#deliver{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}#deliver a{color:#f6bb82;font-weight:550;text-underline-offset:4px}#promote{font-size:14px;padding:8px 11px;width:auto}#deliver[hidden],#promote[hidden]{display:none}</style><main>
+<header><b><i>◉</i>　FILM REALISM</b><span>STUDIO　 /　 V3 BETA　　·　　BLENDER CYCLES</span></header>
+<h1>今天想拍什么？</h1><p>写下主体、环境和变化。先试拍一段，检查故事是否被正确理解。</p>
+<section><article><h2>故事</h2>
+<textarea id="story" maxlength="6000" placeholder="午后的工作台上，一台奶油白相机的光圈缓缓打开。"></textarea>
+<div class="row"><label>画面规格<select id="profile"><option value="preview">试拍 · 640 × 360 / 12p</option><option value="final">成片 · 4K UHD / 60p</option></select></label><label>时长<select id="seconds"><option value="">默认</option><option value="1">1 秒</option><option value="3">3 秒</option><option value="5">5 秒</option><option value="10">10 秒</option><option value="15">15 秒</option><option value="30">30 秒</option></select></label></div>
+<details><summary>导演、审片和渲染设备</summary>
+<div class="row"><label>故事解析<select id="director"><option value="local">本地规则</option><option value="codex">Codex</option><option value="api">模型接口</option></select></label><label>审片<select id="vision"><option value="local">本地检测</option><option value="codex">Codex</option><option value="api">视觉模型</option></select></label></div>
+<div class="row"><label>设备<select id="device"><option>AUTO</option><option>CPU</option><option>OPTIX</option><option>CUDA</option><option>HIP</option><option>METAL</option><option>ONEAPI</option></select></label><label><input type="checkbox" id="silent"> 静音</label></div></details>
+<p id="warn" hidden></p><button id="go">开始试拍</button><p id="note">本地支持 23 类主体。可以试试帆船、灯塔、雪人、相机或茶杯。默认试拍 3 秒。</p>
+</article><article>
+<div class="row" style="margin-top:0"><h2>监看</h2><span id="state">待机</span></div>
+<div class="screen"><span id="track">16 ∶ 9</span><video controls playsinline hidden id="video"></video></div>
+<div class="row"><small id="path">工程将保存到 projects</small><span id="pct"></span></div><div id="bar"><div id="fill"></div></div>
+<div class="tools"><button id="pause" disabled>帧末暂停</button><button id="resume" disabled>继续渲染</button></div>
+<div id="deliver" hidden><a id="download" download>下载母版 MP4</a><button id="promote" hidden>按此分镜制作 4K</button></div><div id="error" role="alert"></div></article></section>
+<footer><span>本机工程　·　打开历史记录可续渲</span><select id="past" aria-label="查看工程"><option>暂无工程</option></select></footer></main>
+<script>
+const el=id=>document.getElementById(id),headers={'X-Studio':'__TOKEN__','Content-Type':'application/json'};
+let current='',movie='',list='',pending=false;
+function changed(){let pro=el('profile').value==='final',cloud=el('director').value!=='local'||el('vision').value!=='local';el('go').textContent=pro?'开始制作 4K 成片':'开始试拍';el('warn').hidden=!cloud&&!pro;el('warn').textContent=(cloud?'所选模型将收到故事或画面，可能产生费用。 ':'')+(pro?'默认 15 秒、900 帧，需大量磁盘空间和渲染时间。':'')}
+for(let id of ['profile','director','vision'])el(id).onchange=changed;
+async function send(action,body={}){if(pending)return;pending=true;try{
+const r=await fetch('/control',{method:'POST',headers,body:JSON.stringify({action,key:current,...body})});const v=await r.json();if(!r.ok)throw Error(v.error);el('error').textContent='';await refresh()
+}catch(e){el('error').textContent=e.message}finally{pending=false}}
+el('go').onclick=()=>send('start',Object.fromEntries(['story','seconds','profile','director','vision','device','silent'].map(k=>[k,k==='silent'?el(k).checked:el(k).value])));
+for(const k of ['pause','resume'])el(k).onclick=()=>send(k);
+el('promote').onclick=()=>{const seconds=el('seconds').value||'15';if(confirm('复用已拍分镜、资产和声音设置，另建 '+seconds+' 秒 4K / 60p 工程（'+(+seconds*60)+' 帧），采用本地检测。需要充足的磁盘和渲染时间。'))send('promote',{seconds,device:el('device').value})};
+el('past').onchange=()=>send('select',{key:el('past').value});
+async function refresh(){const r=await fetch('/status',{headers}),v=await r.json();current=v.current;let p=v.progress;
+let names={scout:'试拍审片',revision:'返修对比',final:'渲染与编码',done:'完成',planned:'已分镜'};
+el('state').textContent=v.busy?(v.paused?'正在暂停':names[v.stage]||'准备工程'):v.paused?'已暂停':v.ready?(v.flags.length?'待复核':'完成'):current?'待续渲或检查':'待机';
+el('path').textContent=current?'projects / '+current:'工程将保存到 projects';
+el('pct').textContent=v.ready?'100%':p.total?p.done+' / '+p.total+' 帧':'';
+el('fill').style.width=(v.ready?100:p.total?(p.done*100/p.total):0)+'%';
+el('pause').disabled=!v.busy||v.paused||!v.stage;el('go').disabled=v.busy;el('resume').disabled=v.busy||!v.story||v.ready;el('past').disabled=v.busy;
+if(v.error&&!v.paused)el('error').textContent=v.error;
+if(v.story)el('note').textContent=v.story+'\n'+v.notes.join(' ') + (v.flags.length?'\n提示 · '+v.flags.join(', '):'');
+if(list!==v.projects.join('|')){el('past').replaceChildren(...v.projects.map(k=>new Option(k,k)));list=v.projects.join('|')}
+el('past').value=current;
+el('deliver').hidden=!v.ready;el('promote').hidden=v.profile!=='preview'||v.busy;el('download').href='/master/'+current;el('download').textContent=v.profile==='preview'?'下载试拍 MP4':'下载 4K 母版';
+const next=v.ready?current:'';if(next!==movie){movie=next;el('video').hidden=!movie;if(movie)el('video').src='/play/'+movie;else{el('video').removeAttribute('src');el('video').load()}}
+}
+refresh();setInterval(()=>refresh().catch(()=>el('state').textContent='连接中断'),1600);
+</script></html>

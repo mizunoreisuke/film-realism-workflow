@@ -7,6 +7,8 @@ import secrets
 import shutil
 import subprocess
 import sys
+import runtime_paths
+if __name__=="__main__":runtime_paths.enter()
 
 ROOT=Path(__file__).resolve().parent
 ENTRY=Path(".agents/skills/film-realism-workflow/SKILL.md")
@@ -30,6 +32,9 @@ def stage(text,root):
     return working,prompt
 
 def main():
+    if not any(t in sys.argv[1:] for t in ("--agent","--prepare-only")):
+        return subprocess.run([sys.executable,"-B",ROOT/ENTRY.parent/"scripts"/"direct.py",*sys.argv[1:]]).returncode
+    if "--agent" in sys.argv:sys.argv.remove("--agent")
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("story",nargs="?",help="故事或单行创作要求")
     cli.add_argument("--file",type=Path,help="UTF-8 故事文件")

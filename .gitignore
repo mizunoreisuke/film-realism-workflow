@@ -38,3 +38,11 @@ film-brief-*.md
 venv/
 **/blender/preview/
 !showcase/afterglow-720p.mp4
+
+.runtime/
+!showcase/aperture-test.mp4
+!showcase/passage-test.mp4
+
+!showcase/uhd-3frames.mp4
+/assets/
+!showcase/telescope.mp4

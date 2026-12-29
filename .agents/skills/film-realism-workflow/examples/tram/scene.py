@@ -108,7 +108,7 @@ def compose(a):
             g.disc("Hub",(0,0,.068),.179,.052,metal,.019,pixels=41,parent=o)
             box("Painted notch",(.256,0,.06),(.092,.03,.01),cream,.004,o)
             for f in (1,72):g.key(o,f,rotation=(pi/2,(f-1)*8/24/.368,0))
-            for c in o.animation_data.action.fcurves:
+            for c in __import__("bridge").curves(o):
                 for k in c.keyframe_points:k.interpolation="LINEAR"
     for x in (-1.5,1.5):
         piece("Roof cooler",(x,0,3.67),(1.95,1.67,.28),metal,.09)

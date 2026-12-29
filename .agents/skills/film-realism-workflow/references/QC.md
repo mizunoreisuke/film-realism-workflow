@@ -1,6 +1,6 @@
 # 验收与返修
 
-每次运行输出到新目录。先查 build.log 和 stage/continuity.json，遇到越界或身份冲突，修复上游再跑。编码后读取 decision.json 的 selected，进入对应的 pass-XX。默认一次复测，可用 --retries 0 或 2。重渲染的成本按同一时间段计算，正式长片建议在试片上完成曝光与采样定标，先把改好的参数写回源工程，正式渲染用 --retries 0。
+以下说明适用于底层 studio.py。带图像对比的直出模式参见 [V3 审片与恢复](V3.md)。首次运行输出到新目录。先查 build.log 和 stage/continuity.json，遇到越界或身份冲突，修复上游再跑。编码后读取 decision.json 的 selected，进入对应的 pass-XX。默认一次复测，可用 --retries 0 或 2。重渲染的成本按同一时间段计算，正式长片建议在试片上完成曝光与采样定标，先把改好的参数写回源工程，正式渲染用 --retries 0。
 
 | 结果 | 用途 | 能证明的范围 |
 |---|---|---|

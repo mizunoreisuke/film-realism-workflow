@@ -4,12 +4,16 @@ import argparse
 from pathlib import Path
 import subprocess
 import sys
+import runtime_paths
+if __name__=="__main__":runtime_paths.enter()
 import tempfile
 import shoot
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--doctor",action="store_true",help="Also require the renderer and video encoders")
+    p.add_argument("--director",choices=["local","codex","api"],default="local")
+    p.add_argument("--device",default="AUTO")
     a=p.parse_args()
     s=(shoot.ROOT/shoot.ENTRY).resolve(strict=True).parent
     for rel in ["scripts/studio.py","tools/film.py","agents/openai.yaml","blender/Optics.blend","BRIEF.html"]:
@@ -25,7 +29,9 @@ def main():
                 raise ValueError("Story transfer failed")
         finally:shoot.ENTRY=original
     subprocess.run([sys.executable,"-B","-m","unittest","discover","-s","tests","-v"],cwd=s,check=True)
-    if a.doctor:subprocess.run([sys.executable,"-B",s/"scripts/studio.py","doctor"],cwd=s,check=True)
+    if a.doctor or a.director!="local":
+        status=subprocess.run([sys.executable,"-B",s/"scripts/health.py","--director",a.director,"--device",a.device])
+        if status.returncode:sys.exit(status.returncode)
     print("Local checks complete.")
 
 if __name__=="__main__":main()
