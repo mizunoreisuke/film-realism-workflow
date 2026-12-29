@@ -37,3 +37,4 @@ film-brief-*.md
 .venv/
 venv/
 **/blender/preview/
+!showcase/afterglow-720p.mp4

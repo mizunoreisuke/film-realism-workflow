@@ -1,10 +1,48 @@
+[![Film Realism Workflow · 从一句故事，到一部写实三维短片。点击观看 MR-04 余晖](showcase/cover.jpg)](https://raw.githubusercontent.com/mizunoreisuke/film-realism-workflow/main/showcase/afterglow-720p.mp4)
+
+<div align="center">
+
+**[▶ 观看《余晖》 · 00:15](https://raw.githubusercontent.com/mizunoreisuke/film-realism-workflow/main/showcase/afterglow-720p.mp4)**　 ·　 [动态预览](showcase/)　 ·　 [快速安装](#快速安装)　 ·　 [五个制作模块](#五个制作模块)　 ·　 [SKILL.md](.agents/skills/film-realism-workflow/SKILL.md)
+
+</div>
+
 # Film Realism Workflow
 
-**把一句故事拍成写实三维短片**　·　v2.0.0　·　中文　·　Blender Cycles
+**Codex Skill　 /　 Blender Cycles　 /　 v2.0.0**
 
-> 雨停了，末班车开走后，站台上还有一盏灯在等人。
+写下一段故事，AI 代理会把它拆成镜头，在 Blender 里搭建场景、布光、制作动画，再检查渲染结果，按问题返修。新短片默认 **15 秒 · 4K · 60 fps**，也可以先做一段低采样预演。
 
-在支持读写项目、运行命令和查看画面的 AI 编程代理中输入故事。代理为这次故事编写分镜、建立场景和表演，调用本地渲染器出片，看过实际画面再返修。你可以只写一句故事，也可以补充时长、画幅、声音、已有角色或参考片。
+## MR-04　 /　 余晖
+
+> 火星基地里，MR-04 抬起机械臂。它转过头时，镜片里还映着最后一点日光。
+
+[![《余晖》原片截帧：镜片反射、机械臂抬起、接口特写](showcase/shots.jpg)](showcase/)
+
+[播放完整片段 ↗](https://raw.githubusercontent.com/mizunoreisuke/film-realism-workflow/main/showcase/afterglow-720p.mp4)　 ·　 [查看机器人设计 ↗](https://mizunoreisuke.github.io/MR-04/)　 ·　 [分镜与动态预览 →](showcase/)
+
+《火星 · 撤离日》中的这段 **Afterglow V3** 用来展示镜头设计与材质表现。原片为 4K 60 fps，网页预览为 720p 60 fps。下方的雪夜、露珠、电车和青瓷示例附有可运行的工程。
+
+## 快速安装
+
+先准备 Python 3.10+、Blender、FFmpeg 和 ffprobe。要从自由文本开始创作，还需要能读写文件、运行命令和查看画面的 AI 代理。使用命令行启动时，请先配置 Codex CLI。
+
+~~~sh
+git clone https://github.com/mizunoreisuke/film-realism-workflow.git
+cd film-realism-workflow
+python -m pip install -r requirements.txt
+python check.py --doctor
+python shoot.py
+~~~
+
+也可以直接在 Codex 中打开仓库，发送一句故事。
+
+~~~text
+$film-realism-workflow 雪夜里，一座小屋的窗亮了。雪人身上露出一道迟来的暖光。
+~~~
+
+[看雪夜试片](https://raw.githubusercontent.com/mizunoreisuke/film-realism-workflow/main/showcase/snow-pilot.mp4)　 ·　 [查看两镜分镜表](.agents/skills/film-realism-workflow/examples/snow/project.json)　 ·　 [无代理试渲染](#先用-8-帧验证机器)
+
+## 示例工程
 
 | [叶尖的露珠](.agents/skills/film-realism-workflow/examples/dew/scene.py) | [雨后的电车](.agents/skills/film-realism-workflow/examples/tram/scene.py) | [窗下的青瓷](.agents/skills/film-realism-workflow/examples/still/world.json) |
 |---|---|---|
@@ -17,19 +55,7 @@
 
 ## 第一次使用
 
-1. 下载并解压整个仓库，保留隐藏目录 `.agents`。确认本目录下有 `shoot.py` 和 `.agents/skills/film-realism-workflow/SKILL.md`。
-2. 准备能执行命令、编写场景并查看渲染画面的 AI 代理。命令行入口使用已配置好的 Codex CLI。也可以直接在 Codex 中打开仓库。安装一次本地运行环境，见下一节。
-3. 在仓库根目录执行下方命令，输入故事。会启动交互式 Codex，使用当前账户及权限配置。模型处理故事会产生相应的服务用量。每个故事单独保存到 projects 下的新目录。开拍工具不会替你发布作品或关闭权限检查。
-
-~~~sh
-python shoot.py
-~~~
-
-也可在打开了本仓库的 Codex 对话中直接发送以下内容。
-
-~~~text
-$film-realism-workflow 雪夜里，一座小屋的窗亮了。雪人身上露出一道迟来的暖光。
-~~~
+下载 ZIP 时请完整解压，保留隐藏目录 `.agents`。在仓库根目录确认 `shoot.py` 和 `.agents/skills/film-realism-workflow/SKILL.md` 都存在。启动器沿用你的 Codex 账户与权限，调用模型会产生相应的服务用量。每个故事保存在 `projects/` 下的独立目录，工具不会自动对外发布。
 
 已选中工作流时可以只写故事。如果只想快速看动作，加一句“先出 2 秒低采样预演”。处理长故事可用 `python shoot.py --file story.txt`。只想获得本地开工指令时用 `python shoot.py --prepare-only`。未安装 CLI 时启动器仍保留原始故事，并显示可以复制到代理会话的指令。参考 [Codex 本地工作流目录](https://learn.chatgpt.com/docs/build-skills) 和 [命令说明](https://developers.openai.com/codex/cli/reference/)。
 

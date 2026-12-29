@@ -1,3 +1,26 @@
+[← Film Realism Workflow](../)　 /　 MIZUNO　 /　 SHOWCASE
+
+# MR-04　 /　 Afterglow
+
+[![《火星 · 撤离日》余晖 · 15 秒静音循环预览](afterglow.webp)](https://raw.githubusercontent.com/mizunoreisuke/film-realism-workflow/main/showcase/afterglow-720p.mp4)
+
+**[▶ 播放有声版 · 720p 60 fps](https://raw.githubusercontent.com/mizunoreisuke/film-realism-workflow/main/showcase/afterglow-720p.mp4)**　 ·　 [MP4 文件](afterglow-720p.mp4)　 ·　 [MR-04 互动展厅](https://mizunoreisuke.github.io/MR-04/)
+
+上方是静音循环预览。点击画面可打开完整 15 秒视频。原片为 3840 × 2160、60 fps、10 位 HEVC，网页视频保留全部 900 帧和原始 AAC 音轨。
+
+![三个镜头的时间点](shots.jpg)
+
+| 时间 | 画面 | 可以观察什么 |
+| --- | --- | --- |
+| 00:02 | 镜片中的塔架与落日 | 光圈开合时，玻璃反射与内部叶片怎样分层 |
+| 00:05.6 | 机械臂转向设备面板 | 肘部与末端怎样配合，让观众看清动作目标 |
+| 00:09 | 接口特写 | 插头轮廓、金属高光和指示灯如何交代接触位置 |
+| 00:14 | MR-04 回望 | 镜片里的余晖呼应开场，结束这段无对白的表演 |
+
+本片作为视觉参考独立展示，仓库未包含 MR-04 专用场景与模型。下列记录对应仓库自带的示例工程。
+
+---
+
 # 渲染实测记录
 
 这里展示的是本次在 Blender 4.3.2、Python 3.12.16、NumPy 2.3.5 和 FFmpeg 7.1.6 下渲染的原创测试。缩略图由实际帧转为 JPEG。片段与测试帧仅验证特定操作。未对任意故事作画质保证。
