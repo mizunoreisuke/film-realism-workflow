@@ -1,4 +1,4 @@
-[← Film Realism Workflow Beta](../)　 /　 MIZUNO　 /　 SHOWCASE
+[← Film Realism Workflow](../)　 /　 MIZUNO　 /　 SHOWCASE
 
 # MR-04　 /　 Afterglow
 
@@ -21,7 +21,19 @@
 
 ---
 
-# 渲染实测记录
+# v3.0.0 实测
+
+[相机短样](aperture-test.mp4) · [望远镜转轴](telescope.mp4) · [帆船经过灯塔](passage-test.mp4) · [曝光修订记录](validation.json) · [复现命令](../.agents/skills/film-realism-workflow/docs/VALIDATION.md)
+
+![机械光圈三个镜头](aperture-shots.jpg)
+
+[1920 × 1080 光圈原图](aperture-detail.png) 来自正式时间线的第 390 帧。另有 [3 帧 UHD 输出](uhd-3frames.mp4)，可用于查看编码参数。
+
+| 刻意降低曝光 | 代理查看后调整灯光与构图 |
+|---|---|
+| ![原版](lighthouse-before.jpg) | ![修订](lighthouse-after.jpg) |
+
+# v2.0.0 渲染实测记录
 
 这里展示的是本次在 Blender 4.3.2、Python 3.12.16、NumPy 2.3.5 和 FFmpeg 7.1.6 下渲染的原创测试。缩略图由实际帧转为 JPEG。片段与测试帧仅验证特定操作。未对任意故事作画质保证。
 

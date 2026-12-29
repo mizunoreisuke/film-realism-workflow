@@ -3,11 +3,24 @@ name: film-realism-workflow
 description: 把用户随手写的一段故事拍成原创写实三维短片，完成分镜、参数化建模、材质、摄影灯光、动画、Cycles 渲染、跨镜连续性、验片和返修。适用于任意题材的电影感短片、V3 质感、故事转视频、已有 CG 项目的画质调整、连续剧集。Use for story to film, cinematic 3D video production and rendering. 单纯写小说、翻译和普通转码不触发。
 ---
 
-# 从一个故事拍出一段短片（测试版）
+# 从一个故事拍出一段短片（V3 测试版）
 
 将本文件所在目录称为 S。所有示意命令都需替换 S 和 P，使用实际绝对路径，给含空格的路径加引号。项目放在 S 之外的可写新目录 P。读 [原制作流程](docs/WORKFLOW.md)、[开工说明](AI_START.md)，按 [题材目录](modules/README.md) 选一张主卡及必要的补充卡。读 [执行接口](references/API.md) 和 [验片与返修](references/QC.md) 后开工。项目已有资产时先核对可用的源文件，保留原件。
 
-## 1　只有故事也能开始
+## 新片从这里开始
+
+只收到故事时，先阅读 [直出与图像审片](references/V3.md)。从用户叙事中列出不能丢失的主角、地点、动作、因果、结局和交付规格。把原文作为 UTF-8 数据保存在工程外的 story.txt。先运行 `python S/scripts/health.py`。取一个新的输出位置 JOB。下列命令用真实路径替换占位符。
+
+~~~sh
+python S/scripts/direct.py --file story.txt --out JOB --vision agent --plan-only
+~~~
+
+- 用户只要试拍时增加 --profile preview，若用户给了时长、帧率、画幅或静音要求，在创建时传入。检查 JOB/original/direction.json 与 project.json 是否完整表达原文。若机器只能作本地检测，去掉 --vision agent，按下文亲自查看实际渲染结果。
+- 方向正确时，运行 `python S/scripts/direct.py --out JOB --resume`。遇到 review_requested 或 compare_requested，亲自查看渲染图，按指南写 notes.json 或 vote.json 并续跑。不要让用户代写。以 status.json 中的 done、通过的媒体检查及实际观看为准。
+- 若只识别部分角色、叙事不合或未找到主体，自己设计新的 --plan，使用原创零件树、已有可信资产或下面的自由场景制作流程。已有工程、特定角色表演、精细生物、复杂模拟、长段落或对白优先走自由场景。不得用近似道具偷换关键角色、复用展示片或擅自外发故事。
+- 已有可用视频时仍执行下文的画质、声音、连续性和交付检查。不要二次初始化已完成的工程。计划文件、低分试拍、单帧验证和完整成片要明确区分。
+
+## 1　自由场景与现有工程
 
 用户只需输入故事。你负责理解剧情，亲自把本片分镜和场景写进新工程，执行工具，检查实际画面，根据证据返工。不要把填表、写脚本、设计镜头或找基础模型交回用户。若只有提示词、策划、试片或审片需求，按用户指定范围结束。除必要的授权、缺失的独有素材和用户要求的审批外，按可撤销的制作假设持续工作。
 

@@ -119,6 +119,7 @@ def main():
     else:
         from_plan(ctx,json.loads((folder/"world.json").read_text(encoding="utf-8-sig")))
     previous=json.loads(a.previous.read_text(encoding="utf-8")) if a.previous else None
+    if hasattr(ctx,"framing"):film.write(a.output/"framing.json",json.dumps(ctx.framing,indent=2))
     result=ctx.ids.scan(ctx.scene,previous)
     film.write(a.output/"continuity.json",json.dumps(result,ensure_ascii=False,indent=2))
     if result["issues"]: raise ValueError("Check continuity.json: "+str(result["issues"][:3]))

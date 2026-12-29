@@ -11,7 +11,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 TOOLS=HERE.parent/"tools"
 sys.path[:0]=[str(HERE),str(TOOLS)]
-import film
+import film,bridge
 import film_studio as engine
 
 def invoke(cmd,log=None):
@@ -62,20 +62,32 @@ def run(a):
     if a.samples is not None:film.require(1<=a.samples<=65536,"Bad sample budget")
     info=preflight()
     out=a.out.resolve()
-    out.mkdir(parents=True,exist_ok=False)
     stage=out/"stage"
-    stage.mkdir()
-    for src in (source,folder/"project.json"):
+    resume=out.exists()
+    if resume and not (a.resume and (stage/"build.json").is_file()):raise FileExistsError(out)
+    stage.mkdir(parents=True,exist_ok=resume)
+    for src in (() if resume else (source,folder/"project.json")):
         shutil.copyfile(src,stage/src.name)
     sources={p.name:sha(p) for p in (source,folder/"project.json")}
     if a.previous:sources["previous"]=sha(a.previous)
     if a.mix:sources["mix"]=sha(a.mix)
-    dump(stage/"build.json",dict(versions=info,input_sha256=sources))
+    for item in [*folder.glob("*.py"),*(folder/"assets").rglob("*"),folder/"direction.json",folder/"foley.json"]:
+        if item.is_file():sources[item.relative_to(folder).as_posix()]=sha(item)
+    fingerprint=dict(versions=info,input_sha256=sources,python=a.python_scene)
+    if resume:film.require(bridge.read(stage/"build.json")==fingerprint and sha(stage/'project.json')==sources['project.json'],"Project changed. Use a new directory.")
+    else:dump(stage/"build.json",fingerprint)
     build=["blender","-b","--factory-startup","-Y","--python-exit-code",1,"-P",HERE/"assemble.py",
            "--",folder,stage]
     if a.python_scene:build+=["--python-scene"]
     if a.previous:build+=["--previous",a.previous]
-    invoke(build,out/"build.log")
+    if (stage/'scene.blend').exists():
+        film.require(bridge.read(stage/'source.json')['sha']==sha(stage/'scene.blend'),"Modified scene")
+    else:
+        if resume:
+            for f in (out/'build.log',stage/'continuity.json',stage/'framing.json'):
+                if f.exists():f.replace(f.with_suffix('.previous'))
+        invoke(build,out/"build.log")
+        bridge.atomic(stage/'source.json',dict(sha=sha(stage/'scene.blend')))
     if a.build_only:
         print("Built",stage/"scene.blend")
         return
@@ -83,9 +95,14 @@ def run(a):
         import foley
         shutil.copyfile(folder/"foley.json",stage/"foley.json")
         a.mix=stage/"effects.wav"
-        audio=foley.render(spec,json.loads(film.read(stage/"foley.json")),a.mix)
-        dump(stage/"audio.json",{**audio,"sha256":sha(a.mix)})
+        if (stage/'audio.json').is_file():film.require(sha(a.mix)==bridge.read(stage/'audio.json')['sha256'],'Audio changed')
+        else:
+            a.mix.unlink(missing_ok=True)
+            audio=foley.render(spec,json.loads(film.read(stage/"foley.json")),a.mix)
+            dump(stage/"audio.json",{**audio,"sha256":sha(a.mix)})
     base=[sys.executable,TOOLS/"film_studio.py","--project",stage,"--blend",stage/"scene.blend"]
+    base+=['--device',a.device,'--denoise',a.denoise]
+    if a.resume:base+=['--resume']
     if a.pilot:base+=["--pilot",*a.pilot]
     if a.size:base+=["--size",a.size]
     if a.mix:base+=["--mix",a.mix]
@@ -97,6 +114,8 @@ def run(a):
         dest=out/f"pass-{n:02d}"
         invoke(base+["--out",dest,"--ev",ev]+(["--samples",samples] if samples else []))
         samples=json.loads(film.read(dest/"scene_audit.json"))["samples_max"]
+        if a.resume:
+            for old in [dest/"visual.json",dest/"luma.csv",*dest.glob("review-*.jpg")]:old.unlink(missing_ok=True)
         report=quality.audit(dest,film.load(dest),a.intent)
         selected=best is None or quality.improved(best,report)
         attempts.append(dict(directory=dest.name,samples=samples,ev=ev,flags=report["flags"],accepted_at_time=selected))
@@ -119,7 +138,7 @@ def run(a):
 def parser():
     cli=argparse.ArgumentParser(description=__doc__)
     sub=cli.add_subparsers(dest="cmd",required=True)
-    sub.add_parser("doctor",help="Check installed binaries, encoders, filters and Python dependencies")
+    sub.add_parser("doctor").add_argument("--director",default="local",choices=["local","codex","api"])
     i=sub.add_parser("start",help="Create a private project for the agent to author")
     i.add_argument("--out",dest="folder",required=True,type=Path)
     what=i.add_mutually_exclusive_group(required=True)
@@ -142,6 +161,7 @@ def parser():
     r.add_argument("--mix",type=Path)
     r.add_argument("--pilot",nargs=2,type=int,metavar=("IN","OUT"))
     r.add_argument("--size",help="Pilot size, same aspect ratio")
+    bridge.args(r)
     r.add_argument("--samples",type=int,help="Initial Cycles sample budget")
     r.add_argument("--retries",type=int,choices=[0,1,2],default=1,help="Bounded automatic retests")
     r.add_argument("--intent",choices=["normal","dark","bright","ungraded"],default="normal")
@@ -150,7 +170,9 @@ def parser():
 if __name__=="__main__":
     a=parser().parse_args()
     try:
-        if a.cmd=="doctor":print(json.dumps(preflight(),ensure_ascii=False,indent=2))
+        if a.cmd=="doctor":
+            import health
+            print(json.dumps(health.inspect(a.director),ensure_ascii=False,indent=2))
         elif a.cmd=="start":start(a)
         else:run(a)
     except (ValueError,KeyError,ZeroDivisionError,OSError,subprocess.CalledProcessError,ImportError) as e:

@@ -1,6 +1,8 @@
 # 让新故事进入渲染器
 
-S 是含 SKILL.md 的目录，P 是本片项目目录。以下命令在 S 内示意。外部调用使用绝对路径。所有输出必须使用未存在的路径。运行时需要 Python 3.10 或更高版本、NumPy、Blender 4.3 系列含 Cycles、FFmpeg 和 FFprobe。测试版本见仓库首页。不同 Blender 大版本的节点和动画接口有差异。
+S 是含 SKILL.md 的目录，P 是本片项目目录。以下命令在 S 内示意。外部调用使用绝对路径。首次输出使用新目录，续跑使用同一目录及 --resume。运行时需要 Python 3.10 或更高版本、NumPy、Blender 4.3+ 含 Cycles、FFmpeg 和 FFprobe。测试版本见仓库首页。不同 Blender 大版本的节点和动画接口有差异。
+
+本页记录 studio.py 自由创作入口。直接给故事出片见 [V3 使用指南](V3.md)。对固定装配件使用 `a.ids.keep("hero", root, rigid=True)`，需要运动的关节用 `release={"Hinge":"开盖"}` 登记精确名称与原因。前后段匹配核对子节点、骨骼和形态键的相对姿态，常规单段默认允许表演动作。审查 continuity.json 的 issues 和 contacts。
 
 ## 谁来做什么
 
@@ -14,7 +16,7 @@ S 是含 SKILL.md 的目录，P 是本片项目目录。以下命令在 S 内示
 
 ## A　自由建模与动画
 
-P/scene.py 接收一个对象 a。a.p 是项目字典，a.folder 是 Path，a.scene 是 bpy 当前场景，a.first、a.end 分别是首帧和最后一帧，a.fps 为有理数，a.t(0..1) 换算为实际帧。单位用米，Z 朝上。角度传弧度，特别注明的除外。构建器提供动态模糊、AgX、正方形像素和 Cycles。按项目设置采样、快门、曝光、是否使用当前构建支持的降噪器。默认 CPU，设备和驱动要在渲染机上实际验证。
+P/scene.py 接收一个对象 a。a.p 是项目字典，a.folder 是 Path，a.scene 是 bpy 当前场景，a.first、a.end 分别是首帧和最后一帧，a.fps 为有理数，a.t(0..1) 换算为实际帧。单位用米，Z 朝上。角度传弧度，特别注明的除外。构建器提供动态模糊、AgX、正方形像素和 Cycles。按项目设置采样、快门、曝光、是否使用当前构建支持的降噪器。默认 AUTO，显式 --device CPU 可固定处理器，设备和驱动要在渲染机上实际验证。
 
 下面是单镜接口示范，假设帧表只有 S010，时长超过一帧。实际创作请按故事建立完整世界和动态关系。
 

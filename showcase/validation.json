@@ -1,0 +1,508 @@
+{
+  "version": "3.0.0",
+  "scope": "Short local CPU trials. Not a complete 900-frame UHD render.",
+  "tests": [
+    {
+      "file": "aperture-test.mp4",
+      "sha256": "1a55a97b91fa642d471c445eba076de37daad4cd56afae2e056c372728b63e62",
+      "video_probe": {
+        "profile": "High",
+        "width": 512,
+        "height": 288,
+        "duration": "2.000000"
+      },
+      "stream": {
+        "video": {
+          "codec_name": "h264",
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "12/1",
+          "nb_read_frames": "24",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709"
+        },
+        "audio_tracks": 1,
+        "full_decode": true,
+        "silent_review": false,
+        "warnings": [],
+        "scope": "仅核对媒体参数，恒定时间戳、内容和视听同步另查",
+        "time_base_checked": true
+      },
+      "scene": {
+        "hardware": {
+          "actual": "CPU",
+          "requested": "AUTO",
+          "devices": [],
+          "oidn": true,
+          "denoising": true
+        },
+        "blender": "5.0.1",
+        "scene": "午后的工作台上，一台奶油白相机的光圈缓缓打开。",
+        "samples_max": 5,
+        "mesh_objects": 455,
+        "view": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "motion_blur": true,
+        "denoise": true,
+        "shots": [
+          {
+            "id": "S01",
+            "camera": "S01",
+            "frame": 1,
+            "lens_mm": 62.0,
+            "dof": true,
+            "f_stop": 11.0
+          },
+          {
+            "id": "S02",
+            "camera": "S02",
+            "frame": 10,
+            "lens_mm": 95.0,
+            "dof": true,
+            "f_stop": 14.0
+          },
+          {
+            "id": "S03",
+            "camera": "S03",
+            "frame": 19,
+            "lens_mm": 62.0,
+            "dof": true,
+            "f_stop": 11.0
+          }
+        ]
+      },
+      "render": {
+        "state": "encoded",
+        "done": 24,
+        "total": 24,
+        "rendered": 24,
+        "reused": 0,
+        "seconds": 82.75
+      }
+    },
+    {
+      "file": "passage-test.mp4",
+      "sha256": "250110683e1c806637ebfdaa82375a101d6c3384a6dd7dc8315796bee980b526",
+      "video_probe": {
+        "profile": "High",
+        "width": 320,
+        "height": 180,
+        "duration": "1.000000"
+      },
+      "stream": {
+        "video": {
+          "codec_name": "h264",
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "8/1",
+          "nb_read_frames": "8",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709"
+        },
+        "audio_tracks": 0,
+        "full_decode": true,
+        "silent_review": false,
+        "warnings": [],
+        "scope": "仅核对媒体参数，恒定时间戳、内容和视听同步另查",
+        "time_base_checked": true
+      },
+      "scene": {
+        "hardware": {
+          "actual": "CPU",
+          "requested": "AUTO",
+          "devices": [],
+          "oidn": true,
+          "denoising": true
+        },
+        "blender": "5.0.1",
+        "scene": "清晨的湖面上，一艘帆船缓缓驶过灯塔。",
+        "samples_max": 2,
+        "mesh_objects": 66,
+        "view": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "motion_blur": true,
+        "denoise": true,
+        "shots": [
+          {
+            "id": "S01",
+            "camera": "S01",
+            "frame": 1,
+            "lens_mm": 44.0,
+            "dof": true,
+            "f_stop": 5.599999904632568
+          }
+        ]
+      },
+      "render": {
+        "state": "encoded",
+        "done": 8,
+        "total": 8,
+        "rendered": 8,
+        "reused": 0,
+        "seconds": 11.88
+      }
+    },
+    {
+      "file": "telescope.mp4",
+      "sha256": "9238fbd8fe85693dbae3b0edf711d8758950e397ed3dac997b8a9a29302b0b5e",
+      "video_probe": {
+        "profile": "High",
+        "width": 512,
+        "height": 288,
+        "duration": "1.000000"
+      },
+      "stream": {
+        "video": {
+          "codec_name": "h264",
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "8/1",
+          "nb_read_frames": "8",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709"
+        },
+        "audio_tracks": 0,
+        "full_decode": true,
+        "silent_review": false,
+        "warnings": [],
+        "scope": "仅核对媒体参数，恒定时间戳、内容和视听同步另查",
+        "time_base_checked": true
+      },
+      "scene": {
+        "hardware": {
+          "actual": "CPU",
+          "requested": "AUTO",
+          "devices": [],
+          "oidn": true,
+          "denoising": true
+        },
+        "blender": "5.0.1",
+        "scene": "工作台上的黄铜望远镜慢慢抬起，指向高窗。",
+        "samples_max": 8,
+        "mesh_objects": 218,
+        "view": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "motion_blur": true,
+        "denoise": true,
+        "shots": [
+          {
+            "id": "S01",
+            "camera": "S01",
+            "frame": 1,
+            "lens_mm": 62.0,
+            "dof": true,
+            "f_stop": 11.0
+          }
+        ]
+      },
+      "render": {
+        "state": "encoded",
+        "done": 8,
+        "total": 8,
+        "rendered": 8,
+        "reused": 0,
+        "seconds": 29.27
+      }
+    },
+    {
+      "file": "uhd-3frames.mp4",
+      "sha256": "5e0c678b31fb72b4e7ec3b107b10856ff9b63c6026bd88368ac19975e7b0bf97",
+      "video_probe": {
+        "profile": "Main 10",
+        "width": 3840,
+        "height": 2160,
+        "duration": "0.050000"
+      },
+      "stream": {
+        "video": {
+          "codec_name": "hevc",
+          "pix_fmt": "yuv420p10le",
+          "avg_frame_rate": "60/1",
+          "nb_read_frames": "3",
+          "color_range": "tv",
+          "color_space": "bt709",
+          "color_transfer": "bt709",
+          "color_primaries": "bt709"
+        },
+        "audio_tracks": 1,
+        "full_decode": true,
+        "silent_review": false,
+        "warnings": [],
+        "scope": "仅核对媒体参数，恒定时间戳、内容和视听同步另查",
+        "time_base_checked": true
+      },
+      "scene": {
+        "hardware": {
+          "actual": "CPU",
+          "requested": "AUTO",
+          "devices": [],
+          "oidn": true,
+          "denoising": true
+        },
+        "blender": "5.0.1",
+        "scene": "午后的工作台上，一台奶油白相机的光圈缓缓打开。",
+        "samples_max": 2,
+        "mesh_objects": 455,
+        "view": "AgX",
+        "look": "AgX - Medium High Contrast",
+        "motion_blur": true,
+        "denoise": true,
+        "shots": [
+          {
+            "id": "S01",
+            "camera": "S01",
+            "frame": 1,
+            "lens_mm": 62.0,
+            "dof": true,
+            "f_stop": 11.0
+          },
+          {
+            "id": "S02",
+            "camera": "S02",
+            "frame": 2,
+            "lens_mm": 95.0,
+            "dof": true,
+            "f_stop": 14.0
+          },
+          {
+            "id": "S03",
+            "camera": "S03",
+            "frame": 3,
+            "lens_mm": 62.0,
+            "dof": true,
+            "f_stop": 11.0
+          }
+        ]
+      },
+      "render": {
+        "state": "encoded",
+        "done": 3,
+        "total": 3,
+        "rendered": 3,
+        "reused": 0,
+        "seconds": 272.61
+      }
+    }
+  ],
+  "control_frame": {
+    "hardware": {
+      "actual": "CPU",
+      "requested": "AUTO",
+      "devices": [],
+      "oidn": true,
+      "denoising": true
+    },
+    "blender": "5.0.1",
+    "scene": "午后的工作台上，一台奶油白相机的光圈缓缓打开。",
+    "samples_max": 24,
+    "mesh_objects": 455,
+    "view": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "motion_blur": true,
+    "denoise": true,
+    "shots": [
+      {
+        "id": "S02",
+        "camera": "S02",
+        "frame": 390,
+        "lens_mm": 95.0,
+        "dof": true,
+        "f_stop": 14.0
+      }
+    ]
+  },
+  "lighthouse": {
+    "direction": {
+      "world": "coast",
+      "mood": "dusk",
+      "cast": [
+        {
+          "id": "a00",
+          "kind": "lighthouse",
+          "height": 3.1,
+          "stock": "plaster",
+          "color": "efe4cc",
+          "at": [
+            0.0,
+            0,
+            0
+          ],
+          "to": [
+            0.0,
+            0,
+            0
+          ],
+          "motion": "still",
+          "begin": 0.12,
+          "finish": 0.87,
+          "light": "ignite"
+        }
+      ],
+      "shots": [
+        {
+          "subject": "*",
+          "preset": "spatial",
+          "weight": 0.36,
+          "angle": -21,
+          "framing": 1.42,
+          "arc": 8,
+          "action": "交代空间与初始关系"
+        },
+        {
+          "subject": "a00",
+          "preset": "portrait",
+          "weight": 0.4,
+          "angle": 10,
+          "framing": 3.89,
+          "arc": -15,
+          "action": "观察lighthouse的受光和变化"
+        },
+        {
+          "subject": "*",
+          "preset": "spatial",
+          "weight": 0.24,
+          "angle": 16,
+          "framing": 1.19,
+          "arc": -6,
+          "action": "回到改变后的全景"
+        }
+      ],
+      "notes": [
+        "本地识别 灯塔。请核对未识别的情节与动作。"
+      ],
+      "exposure": -2.86,
+      "light_scale": 0.34
+    },
+    "notes": {
+      "reason": "塔身首镜被暗部吞没，第二镜灯塔面积太小，改变灯位避开水面反射并收紧画面。",
+      "changes": [
+        {
+          "target": "scene",
+          "field": "light_scale",
+          "value": 1.14
+        },
+        {
+          "target": "scene",
+          "field": "key_yaw",
+          "value": -31
+        },
+        {
+          "target": "scene",
+          "field": "exposure",
+          "value": 0.12
+        },
+        {
+          "target": "S02",
+          "field": "framing",
+          "value": 1.36
+        },
+        {
+          "target": "S02",
+          "field": "angle",
+          "value": -7
+        },
+        {
+          "target": "S03",
+          "field": "angle",
+          "value": -22
+        }
+      ]
+    },
+    "vote": {
+      "better": true,
+      "reason": "首镜能辨认红白条纹，第二镜的灯不再缩得太小，最后一镜保持暖色。左下水面高光偏亮，建议艺术复核。"
+    },
+    "selection": {
+      "direction": {
+        "world": "coast",
+        "mood": "dusk",
+        "cast": [
+          {
+            "id": "a00",
+            "kind": "lighthouse",
+            "height": 3.1,
+            "stock": "plaster",
+            "color": "efe4cc",
+            "at": [
+              0.0,
+              0,
+              0
+            ],
+            "to": [
+              0.0,
+              0,
+              0
+            ],
+            "motion": "still",
+            "begin": 0.12,
+            "finish": 0.87,
+            "light": "ignite"
+          }
+        ],
+        "shots": [
+          {
+            "subject": "*",
+            "preset": "spatial",
+            "weight": 0.36,
+            "angle": -21,
+            "framing": 1.42,
+            "arc": 8,
+            "action": "交代空间与初始关系"
+          },
+          {
+            "subject": "a00",
+            "preset": "portrait",
+            "weight": 0.4,
+            "angle": -7,
+            "framing": 1.36,
+            "arc": -15,
+            "action": "观察lighthouse的受光和变化"
+          },
+          {
+            "subject": "*",
+            "preset": "spatial",
+            "weight": 0.24,
+            "angle": -22,
+            "framing": 1.19,
+            "arc": -6,
+            "action": "回到改变后的全景"
+          }
+        ],
+        "notes": [
+          "本地识别 灯塔。请核对未识别的情节与动作。"
+        ],
+        "exposure": 0.12,
+        "light_scale": 1.14,
+        "key_yaw": -31
+      },
+      "selected": "revision",
+      "reason": "首镜能辨认红白条纹，第二镜的灯不再缩得太小，最后一镜保持暖色。左下水面高光偏亮，建议艺术复核。"
+    }
+  },
+  "contact": [
+    {
+      "pair": [
+        "Impact marker",
+        "Impact marker.001"
+      ],
+      "frames": [
+        4,
+        5
+      ],
+      "limit": 0.0002,
+      "worst": 4.16500117164066e-09,
+      "at": 4
+    }
+  ],
+  "corrupt_frame_recovery": {
+    "state": "encoded",
+    "done": 8,
+    "total": 8,
+    "rendered": 1,
+    "reused": 7,
+    "seconds": 1.45
+  }
+}

@@ -93,7 +93,7 @@ def follow(o, positions, *, linear_move=False):
     """Place reusable local-space animation keys, optionally preserving constant speed."""
     for frame,p in positions: key(o,frame,at=p)
     if linear_move:
-        for c in o.animation_data.action.fcurves:
+        for c in __import__("bridge").curves(o):
             if c.data_path=="location":
                 for k in c.keyframe_points:k.interpolation="LINEAR"
     return o

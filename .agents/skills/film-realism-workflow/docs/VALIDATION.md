@@ -1,4 +1,45 @@
-# v2.0.0-beta.1 验证范围
+# v3.0.0 测试记录
+
+2026-12-29，Linux x86-64，Python 3.12.16，FFmpeg 7.1.6，Blender 4.3.2 和 5.0.1，Cycles CPU。默认路径使用本地规则。运行范围分为程序、渲染、实看片段三部分。
+
+| 场景 | 实际做过的检查 | 结果与范围 |
+|---|---|---|
+| 单元测试 | 48 项，覆盖原有 30 项和新增 18 项，含分镜、伪造输入、接触、部件、坏帧、鉴权、图像顺序和回退 | 通过。视觉 API 使用本机模拟端点，只核对协议 |
+| 物件工厂 | 两版 Blender 逐项构建 23 类主体和一套自定义关节 | 全部构建。检查了 8 骨步态、11 片光圈拓扑和形态键，未逐项做最终画质验收 |
+| 模型与连续性 | GLB 蒙皮导出、登记、再导入，验证骨骼姿态变化。故意改变子对象 0.1 米、整体 0.1 米和釉面颜色 | 两个版本均识别三类冲突 |
+| 双球碰撞 | 1 秒、8 帧、两镜，检测碰撞瞬间两个标记间距，检查 AAC、完整解码和帧数，主动损坏第 3 帧 | 两版本均在第 4 帧接触，误差低于 0.2 毫米。各复用 7 帧、重算 1 帧。4.3.2 低采样有颗粒提示 |
+| 相机 | 512×288、12p、24 帧，三镜、5 采样上限。另按正式时间线第 390 帧做 1920×1080、24 采样特写 | 看过几何、玻璃、高光、叶片开合和各镜首中末帧。单帧约 122 秒 |
+| UHD | 同题材另建 3 帧工程，每镜 1 帧，原生 3840×2160、60p、2 采样上限 | 帧渲染共约 273 秒。HEVC Main 10、H.264、Rec.709、AAC、完整解码、时间戳通过。仅 0.05 秒，无法评估持续动作和闪烁 |
+| 帆船 | 单镜拍摄驶过灯塔，320×180、8 帧 | 首、中、末帧船从左侧到塔前再到右侧。浏览器另拍 640×360、12 帧 |
+| 灯塔审片 | 手动给极低曝光，当前代理查看联系表，调整方位、光强、曝光与构图，复拍再看图 | 实际走完 review_requested、compare_requested 和选版，采用 revision。水面反光仍需复核 |
+| 望远镜 | 新编 77 项层级零件和横轴运动，预设分镜，512×288、8 帧 | 镜筒抬头，支架留在原位。此例由代理设计零件，未靠本地词表自动建模 |
+| 旧版工程 | 5.0.1 重建电车、出 4 帧雪夜试片，损坏后续算 | 保留 3 帧、重算 1 帧 |
+| 控制台 | Linux 准备隔离环境并复用已装工具。Chromium 操作控制台，暂停、续渲、播放、下载、390 像素宽页面检查 | 下载文件和母版一致。沿用分镜升级生成新 4K 计划，验证 1 秒为 60 帧。在此测试中只生成计划 |
+
+## 复现
+
+在完整仓库根目录运行下列命令。直接在子目录测试时，需让当前 Python 可以导入 NumPy，Blender、FFmpeg 和 ffprobe 在 PATH 内。每次更换输出路径。
+
+~~~sh
+python check.py --doctor --device CPU
+python shoot.py "午后的工作台上，一台奶油白相机的光圈缓缓打开。" --profile preview --seconds 2 --fps 12 --size 512x288 --samples 5 --out projects/aperture
+python shoot.py "清晨的湖面上，一艘帆船缓缓驶过灯塔。" --profile preview --seconds 1 --fps 8 --size 320x180 --samples 2 --silent --out projects/boat
+python shoot.py "午后的工作台上，一台奶油白相机的光圈缓缓打开。" --seconds 0.05 --fps 60 --size 3840x2160 --samples 2 --skip-scout --retries 0 --out projects/uhd
+python shoot.py "午后的工作台上，一台奶油白相机的光圈缓缓打开。" --out projects/detail --plan-only
+python .agents/skills/film-realism-workflow/scripts/studio.py run projects/detail/original --python-scene --out projects/detail-test --pilot 390 391 --size 1920x1080 --samples 24 --retries 0
+cd .agents/skills/film-realism-workflow
+blender -b --factory-startup -Y --python-exit-code 1 -P tests/blender_inventory.py
+python tests/smoke.py ../../../projects/smoke-01
+~~~
+
+测试包里相机两次短测通过生成同一分镜后运行 studio.py 完成，上方为对应快捷命令。机器性能和降噪支持会带来差异。原片质感须用 100% 裁切与实际播放分别对照，重点看半影、接触、镜片内外层次、重复纹理、微小零件闪烁与声音时序。
+
+**未覆盖**　未跑完 15 秒原生 4K60 的全部 900 帧。未在 Windows、macOS 或独立 GPU 上执行，未调用收费模型、在线视觉服务或托管的 GitHub Actions。界面、预设和 4K 编码通过不等同于任意故事都具备《余晖》的美术完成度。
+
+---
+
+
+# v2.0.0 验证范围
 
 原有测试和新工作流合计 30 项自动化测试。在 Blender 4.3.2 上另行验证建模、材质、带蒙皮 GLB、接触、连续性和编解码。使用 [声明式青瓷](../examples/still/world.json)、[露珠](../examples/dew/scene.py)、[电车](../examples/tram/scene.py)、[雪夜](../examples/snow/scene.py) 四种不同场景。短片与局部测试不代表所有题材的最终质量。项目调用方法见 [接口](../references/API.md)。
 

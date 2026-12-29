@@ -12,7 +12,9 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-VERSION = "2.0.0-beta.1"
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import bridge
+VERSION = "3.0.0-beta.1"
 # Linear RGB reflectance, metalness, roughness, coat, transmission, IOR.
 STOCK = {
     "ivory": ((.66,.54,.38),0,.37,.22,0,1.47),
@@ -205,7 +207,7 @@ def render_inside(jobfile):
         need(not strips,"Use camera animation, not an existing video timeline")
     def file_outputs(tree):
         return any(n.type=="OUTPUT_FILE" or (n.type=="GROUP" and n.node_tree and file_outputs(n.node_tree)) for n in tree.nodes)
-    if s.use_nodes and s.node_tree and r.use_compositing:
+    if getattr(s,'use_nodes',False) and getattr(s,'node_tree',None) and getattr(r,'use_compositing',True):
         need(not file_outputs(s.node_tree),"Use a copy without compositor File Output nodes")
     for obj in bpy.data.libraries:
         need(obj.packed_file or Path(bpy.path.abspath(obj.filepath)).is_file(),"Missing library "+obj.name)
@@ -224,8 +226,8 @@ def render_inside(jobfile):
     if job["samples"]:
         s.cycles.samples=job["samples"]
     folder=root/"frames"
-    folder.mkdir()
-    audit={"blender":bpy.app.version_string,"scene":s.name,"samples_max":s.cycles.samples,
+    folder.mkdir(exist_ok=True)
+    audit={"hardware":bridge.device(s,job["device"],job["denoise"]),"blender":bpy.app.version_string,"scene":s.name,"samples_max":s.cycles.samples,
            "mesh_objects":sum(o.type=="MESH" for o in s.objects),
            "view":s.view_settings.view_transform,"look":s.view_settings.look,
            "motion_blur":r.use_motion_blur,"denoise":s.cycles.use_denoising,"shots":[]}
@@ -237,19 +239,8 @@ def render_inside(jobfile):
         need(cam and cam.type=="CAMERA","Missing camera on "+item["id"])
         audit["shots"].append({"id":item["id"],"camera":cam.name,"frame":item["in"],
             "lens_mm":cam.data.lens,"dof":cam.data.dof.use_dof,"f_stop":cam.data.dof.aperture_fstop})
-    write(root/"scene_audit.json",audit)
-    base_ev=s.view_settings.exposure
-    if job.get("ev",0) and s.animation_data and s.animation_data.action:
-        need(not any("exposure" in curve.data_path for curve in s.animation_data.action.fcurves),"Animated exposure needs manual review")
-    for i in range(start,end):
-        s.frame_set(i)
-        if job.get("ev",0):s.view_settings.exposure=base_ev+job["ev"]
-        dest=folder/f"frame_{i:06d}.png"
-        need(not dest.exists(),"Frame exists")
-        r.filepath=str(dest)
-        result=bpy.ops.render.render(write_still=True,scene=s.name)
-        need("FINISHED" in result and dest.is_file(),"Blender failed on "+str(i))
-    print("DONE",p["frames"],flush=True)
+    bridge.atomic(root/"scene_audit.json",audit)
+    bridge.frames(s,job,root)
 
 def tool(argv, **opts):
     return subprocess.run([str(x) for x in argv],check=True,**opts)
@@ -348,6 +339,7 @@ def main():
     cli.add_argument("--samples",type=int,help="Cycles sample limit, defaults to the authored scene")
     cli.add_argument("--ev",type=float,default=0,help="Constant exposure correction per shot sequence")
     cli.add_argument("--mix",type=Path,help="Full, aligned WAV or FLAC for the master")
+    bridge.args(cli)
     a=cli.parse_args()
     need(-3 <= a.ev <= 3, "Exposure shift out of bounds")
     versions=doctor(film)
@@ -382,16 +374,27 @@ def main():
     film.validate(p)
     need(all(k>=16 and k%2==0 for k in film.size(p["size"])),"Video dimensions must be even and at least 16 px")
     out=a.out.resolve()
-    out.mkdir(parents=True,exist_ok=False)
-    job=dict(version=VERSION,tools=versions,spec=p,blend=a.blend.name,scene=a.scene,
+    if out.exists() and not (a.resume and (out/"job.json").is_file()):raise FileExistsError(out)
+    out.mkdir(parents=True,exist_ok=a.resume)
+    job=dict(version=VERSION,blend_sha=bridge.sha(a.blend),mix_sha=bridge.sha(a.mix) if a.mix else None,device=a.device,denoise=a.denoise,tools=versions,spec=p,blend=a.blend.name,scene=a.scene,
              samples=a.samples,ev=a.ev,pilot=bool(a.pilot),mix=str(a.mix.resolve()) if a.mix else None)
-    write(out/"project.json",p)
-    write(out/"job.json",{**job,"mix":a.mix.name if a.mix else None})
+    saved={**job,"mix":a.mix.name if a.mix else None}
+    if (out/"job.json").exists():
+        need(saved==bridge.read(out/"job.json") and p==bridge.read(out/"project.json"),"Changed inputs, settings or tool versions. Use a new directory.")
+    else:
+        write(out/"project.json",p)
+        write(out/"job.json",saved)
     print(film.summary(p),flush=True)
-    with (out/"blender.log").open("x",encoding="utf-8") as log:
+    with (out/"blender.log").open("a",encoding="utf-8") as log:
         tool(["blender","-b","-Y",a.blend.resolve(),"--python-exit-code","1",
             "-P",Path(__file__).resolve(),"--","_inside",out/"job.json"],stdout=log,stderr=subprocess.STDOUT)
+    for name in ('qc.json','pilot.mp4','master.mp4','preview.mp4'):
+        file=out/name
+        if file.is_file():file.replace(out/("previous-"+name))
     encode(film,job,out)
+    for name in ('qc.json','pilot.mp4','master.mp4','preview.mp4'):
+        if (out/name).is_file():(out/("previous-"+name)).unlink(missing_ok=True)
+    bridge.atomic(out/'progress.json',{**bridge.read(out/'progress.json'),'state':'encoded'})
 
 if __name__=="__main__":
     if "--" in sys.argv and sys.argv[sys.argv.index("--")+1:][:1]==["_inside"]:

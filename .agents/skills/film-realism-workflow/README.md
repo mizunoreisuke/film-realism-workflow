@@ -1,10 +1,21 @@
 # 影视写实制作工作流
 
-**Film Realism Workflow　/　v2.0.0-beta.1　/　中文**
+**Film Realism Workflow　/　v3.0.0-beta.1　/　中文**
 
-把故事、参考和交付要求交给 AI，让它依次处理镜头设计、空间、材质、动作、摄影、声音、验收和下一集交接。适用于三维制作、生成式视频、实拍合成与纯文字规划。可以只用一份 Markdown，无需安装软件。
+把故事、参考和交付要求交给 AI，让它依次处理镜头设计、空间、材质、动作、摄影、声音、验收和下一集交接。适用于三维制作、生成式视频、实拍合成与纯文字规划。仅做策划可以使用单份 Markdown，实际成片需要完整脚本和渲染环境。
 
 **[AI 入口](AI_START.md)　·　[离线制作单](BRIEF.html)　·　[16 步制作手册](docs/WORKFLOW.md)　·　[12 个题材](modules/README.md)　·　[可选工具](docs/TOOLS.md)**
+
+## v3.0　从故事直接运行
+
+完整目录可以在本机直接出片。读 [运行指南](references/V3.md) 和 [实测范围](docs/VALIDATION.md)。在本目录运行以下命令。第一次运行先准备 Python 3.10+、NumPy、Blender 4.3+、FFmpeg 及 ffprobe。
+
+~~~sh
+python scripts/health.py
+python scripts/direct.py "清晨的湖面上，一艘帆船缓缓驶过灯塔。" --profile preview
+~~~
+
+完整发行包的根目录提供图形控制台和依赖安装入口。只复制本目录可独立运行脚本，也可以使用 `python scripts/panel.py` 打开本地控制台。
 
 ## v2.0　故事直达三维制作
 
